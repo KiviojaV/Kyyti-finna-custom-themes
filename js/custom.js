@@ -16,6 +16,16 @@ function finnaCustomInit() {
     });
 }
 
+/* Lukudiplomi -sivujen skripti, jolla saadaan tuotettua yksilöllisiä tyylejä 
+usean tason navigointi-elementtiin (mm. varjostus) kun käyttäjä scrollaa sivua alaspäin */
+
+$(window).on('scroll', function () {
+    $('.finna-multi-level-nav-content.finna-multi-level-nav-lg.finna-multi-level-nav').toggleClass(
+        'is-scrolled',
+        $(window).scrollTop() > 100
+    );
+});
+
 /*
 Localhubin tapahtumawidgettien toimintaan vaikuttavat skriptit
 */
@@ -257,6 +267,4 @@ $(() => {
         handleCloseButton(eventCardId);
     }
 });
-
-
 
